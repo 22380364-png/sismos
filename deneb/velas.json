@@ -1,0 +1,18 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {"name": "dataset"},
+  "width": "container", "height": "container",
+  "encoding": {"x": {"field": "Year", "type": "ordinal", "title": "Año", "axis": {"labelAngle": -90, "labelOverlap": true}}},
+  "layer": [
+    {"mark": {"type": "rule"},
+     "encoding": {
+       "y": {"aggregate": "min", "field": "Magnitude", "type": "quantitative", "scale": {"zero": false}, "title": "Magnitud"},
+       "y2": {"aggregate": "max", "field": "Magnitude"}}},
+    {"mark": {"type": "bar", "size": 7},
+     "encoding": {
+       "y": {"aggregate": "q1", "field": "Magnitude", "type": "quantitative"},
+       "y2": {"aggregate": "q3", "field": "Magnitude"},
+       "color": {"aggregate": "max", "field": "Magnitude", "type": "quantitative",
+                 "scale": {"scheme": "inferno", "reverse": true}, "title": "Máx"}}}
+  ]
+}

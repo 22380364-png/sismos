@@ -1,0 +1,19 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {"name": "dataset"},
+  "width": "container", "height": "container",
+  "transform": [
+    {"filter": "datum.Magnitude >= 7"},
+    {"fold": ["Magnitude", "Depth_km", "Year", "Latitude", "Longitude"], "as": ["Variable", "valor"]},
+    {"joinaggregate": [{"op": "min", "field": "valor", "as": "mn"}, {"op": "max", "field": "valor", "as": "mx"}], "groupby": ["Variable"]},
+    {"calculate": "(datum.valor - datum.mn) / (datum.mx - datum.mn)", "as": "norm"}
+  ],
+  "layer": [
+    {"mark": {"type": "line", "opacity": 0.35, "strokeWidth": 1},
+     "encoding": {
+       "x": {"field": "Variable", "type": "nominal", "sort": ["Magnitude", "Depth_km", "Year", "Latitude", "Longitude"], "title": null, "axis": {"grid": true, "labelAngle": 0}},
+       "y": {"field": "norm", "type": "quantitative", "title": "Valor normalizado (0-1)"},
+       "detail": {"field": "ID", "type": "nominal"},
+       "color": {"field": "Depth_Class", "type": "nominal", "title": "Profundidad"}}}
+  ]
+}
